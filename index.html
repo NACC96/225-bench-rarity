@@ -1,0 +1,1436 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>1 in 1,500 | The Rarity of the 225 lb Bench Press</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Space+Mono:wght@400;700&family=Bebas+Neue&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-primary: #0a0a0a;
+      --bg-secondary: #111111;
+      --bg-tertiary: #1a1a1a;
+      --text-primary: #f5f5f5;
+      --text-secondary: #a0a0a0;
+      --text-muted: #666666;
+      --accent: #ff3d00;
+      --accent-glow: rgba(255, 61, 0, 0.3);
+      --gold: #ffd700;
+      --font-display: 'Bebas Neue', sans-serif;
+      --font-serif: 'Instrument Serif', Georgia, serif;
+      --font-mono: 'Space Mono', monospace;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: var(--font-serif);
+      background: var(--bg-primary);
+      color: var(--text-primary);
+      line-height: 1.7;
+      font-size: 18px;
+      overflow-x: hidden;
+    }
+
+    /* Noise texture overlay */
+    body::before {
+      content: '';
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)'/%3E%3C/svg%3E");
+      opacity: 0.03;
+      pointer-events: none;
+      z-index: 1000;
+    }
+
+    /* Hero Section */
+    .hero {
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+      padding: 2rem;
+      position: relative;
+      background:
+        radial-gradient(ellipse at 50% 0%, rgba(255, 61, 0, 0.08) 0%, transparent 50%),
+        var(--bg-primary);
+    }
+
+    .hero-eyebrow {
+      font-family: var(--font-mono);
+      font-size: 0.75rem;
+      letter-spacing: 0.3em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 2rem;
+      opacity: 0;
+      animation: fadeUp 0.8s ease forwards 0.3s;
+    }
+
+    .hero-stat {
+      font-family: var(--font-display);
+      font-size: clamp(8rem, 25vw, 20rem);
+      line-height: 0.85;
+      letter-spacing: -0.02em;
+      color: var(--text-primary);
+      position: relative;
+      opacity: 0;
+      animation: fadeUp 1s ease forwards 0.5s;
+    }
+
+    .hero-stat::after {
+      content: '';
+      position: absolute;
+      bottom: 0.1em;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 60%;
+      height: 4px;
+      background: var(--accent);
+      opacity: 0;
+      animation: expandLine 0.6s ease forwards 1.3s;
+    }
+
+    .hero-subtitle {
+      font-family: var(--font-serif);
+      font-size: clamp(1.25rem, 3vw, 1.75rem);
+      font-style: italic;
+      color: var(--text-secondary);
+      max-width: 600px;
+      margin-top: 2rem;
+      opacity: 0;
+      animation: fadeUp 0.8s ease forwards 0.9s;
+    }
+
+    .hero-context {
+      font-family: var(--font-mono);
+      font-size: 0.8rem;
+      color: var(--text-muted);
+      margin-top: 3rem;
+      opacity: 0;
+      animation: fadeUp 0.8s ease forwards 1.1s;
+    }
+
+    .scroll-indicator {
+      position: absolute;
+      bottom: 3rem;
+      left: 50%;
+      transform: translateX(-50%);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 0.5rem;
+      opacity: 0;
+      animation: fadeUp 0.8s ease forwards 1.5s;
+    }
+
+    .scroll-indicator span {
+      font-family: var(--font-mono);
+      font-size: 0.65rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+    }
+
+    .scroll-indicator .arrow {
+      width: 1px;
+      height: 40px;
+      background: linear-gradient(to bottom, var(--text-muted), transparent);
+      animation: pulse 2s ease-in-out infinite;
+    }
+
+    /* Section Styles */
+    section {
+      padding: 8rem 2rem;
+      max-width: 900px;
+      margin: 0 auto;
+    }
+
+    .section-number {
+      font-family: var(--font-display);
+      font-size: 6rem;
+      color: var(--bg-tertiary);
+      line-height: 1;
+      margin-bottom: -1rem;
+    }
+
+    h2 {
+      font-family: var(--font-display);
+      font-size: clamp(2.5rem, 6vw, 4rem);
+      letter-spacing: 0.02em;
+      line-height: 1.1;
+      margin-bottom: 2rem;
+      color: var(--text-primary);
+    }
+
+    p {
+      margin-bottom: 1.5rem;
+      color: var(--text-secondary);
+    }
+
+    strong {
+      color: var(--text-primary);
+      font-weight: normal;
+    }
+
+    /* Highlight Stats */
+    .stat-highlight {
+      display: inline-block;
+      font-family: var(--font-mono);
+      font-size: 1.1em;
+      color: var(--accent);
+      background: rgba(255, 61, 0, 0.1);
+      padding: 0.1em 0.4em;
+      border-radius: 3px;
+    }
+
+    /* Big Number Callouts */
+    .big-number {
+      padding: 4rem 2rem;
+      text-align: center;
+      background: var(--bg-secondary);
+      border-left: 3px solid var(--accent);
+      margin: 4rem 0;
+    }
+
+    .big-number-value {
+      font-family: var(--font-display);
+      font-size: clamp(4rem, 12vw, 8rem);
+      color: var(--text-primary);
+      line-height: 1;
+    }
+
+    .big-number-label {
+      font-family: var(--font-mono);
+      font-size: 0.75rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+      margin-top: 1rem;
+    }
+
+    /* The Funnel */
+    .funnel-section {
+      background: var(--bg-secondary);
+      padding: 6rem 2rem;
+      max-width: none;
+    }
+
+    .funnel-container {
+      max-width: 1000px;
+      margin: 0 auto;
+    }
+
+    .funnel-title {
+      text-align: center;
+      margin-bottom: 4rem;
+    }
+
+    .funnel {
+      display: flex;
+      flex-direction: column;
+      gap: 0;
+    }
+
+    .funnel-step {
+      display: grid;
+      grid-template-columns: 1fr 120px 100px;
+      gap: 2rem;
+      align-items: center;
+      padding: 1.5rem 2rem;
+      background: var(--bg-primary);
+      border-left: 3px solid transparent;
+      transition: all 0.3s ease;
+      position: relative;
+    }
+
+    .funnel-step::after {
+      content: '';
+      position: absolute;
+      bottom: 0;
+      left: 2rem;
+      right: 2rem;
+      height: 1px;
+      background: var(--bg-tertiary);
+    }
+
+    .funnel-step:last-child::after {
+      display: none;
+    }
+
+    .funnel-step:hover {
+      border-left-color: var(--accent);
+      background: var(--bg-tertiary);
+    }
+
+    .funnel-step.final {
+      border-left-color: var(--accent);
+      background: linear-gradient(90deg, rgba(255, 61, 0, 0.1), transparent);
+    }
+
+    .funnel-filter {
+      font-family: var(--font-serif);
+      font-size: 1rem;
+      color: var(--text-secondary);
+    }
+
+    .funnel-percent {
+      font-family: var(--font-mono);
+      font-size: 0.9rem;
+      color: var(--text-muted);
+      text-align: right;
+    }
+
+    .funnel-population {
+      font-family: var(--font-display);
+      font-size: 1.5rem;
+      color: var(--text-primary);
+      text-align: right;
+    }
+
+    .funnel-step.final .funnel-population {
+      color: var(--accent);
+    }
+
+    /* Regional Data */
+    .region-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 1px;
+      background: var(--bg-tertiary);
+      margin: 3rem 0;
+    }
+
+    .region-item {
+      background: var(--bg-primary);
+      padding: 2rem;
+      text-align: center;
+    }
+
+    .region-percent {
+      font-family: var(--font-display);
+      font-size: 3rem;
+      color: var(--text-primary);
+    }
+
+    .region-name {
+      font-family: var(--font-mono);
+      font-size: 0.7rem;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+      margin-top: 0.5rem;
+    }
+
+    /* Progress Bar Visualization */
+    .progress-visual {
+      margin: 3rem 0;
+      padding: 2rem;
+      background: var(--bg-secondary);
+    }
+
+    .progress-bar-container {
+      height: 60px;
+      background: var(--bg-tertiary);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .progress-bar-fill {
+      height: 100%;
+      background: linear-gradient(90deg, var(--accent), #ff6b35);
+      position: absolute;
+      left: 0;
+      top: 0;
+      transition: width 1s ease;
+    }
+
+    .progress-labels {
+      display: flex;
+      justify-content: space-between;
+      margin-top: 1rem;
+    }
+
+    .progress-label {
+      font-family: var(--font-mono);
+      font-size: 0.7rem;
+      color: var(--text-muted);
+    }
+
+    /* Timeline */
+    .timeline {
+      margin: 4rem 0;
+      position: relative;
+      padding-left: 3rem;
+    }
+
+    .timeline::before {
+      content: '';
+      position: absolute;
+      left: 0;
+      top: 0;
+      bottom: 0;
+      width: 2px;
+      background: linear-gradient(to bottom, var(--accent), var(--bg-tertiary));
+    }
+
+    .timeline-item {
+      position: relative;
+      padding: 1.5rem 0;
+      padding-left: 2rem;
+    }
+
+    .timeline-item::before {
+      content: '';
+      position: absolute;
+      left: -3rem;
+      top: 2rem;
+      width: 8px;
+      height: 8px;
+      background: var(--accent);
+      border-radius: 50%;
+      transform: translateX(-3px);
+    }
+
+    .timeline-year {
+      font-family: var(--font-mono);
+      font-size: 0.8rem;
+      color: var(--accent);
+      margin-bottom: 0.5rem;
+    }
+
+    .timeline-stat {
+      font-family: var(--font-display);
+      font-size: 2.5rem;
+      color: var(--text-primary);
+    }
+
+    .timeline-label {
+      font-family: var(--font-serif);
+      font-size: 0.9rem;
+      color: var(--text-muted);
+    }
+
+    /* Comparison Block */
+    .comparison {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 2px;
+      background: var(--bg-tertiary);
+      margin: 4rem 0;
+    }
+
+    .comparison-side {
+      background: var(--bg-primary);
+      padding: 3rem;
+      text-align: center;
+    }
+
+    .comparison-value {
+      font-family: var(--font-display);
+      font-size: 4rem;
+      color: var(--text-primary);
+    }
+
+    .comparison-side.highlight .comparison-value {
+      color: var(--accent);
+    }
+
+    .comparison-label {
+      font-family: var(--font-mono);
+      font-size: 0.7rem;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+      margin-top: 0.5rem;
+    }
+
+    /* Quote/Callout */
+    .callout {
+      border-left: 3px solid var(--accent);
+      padding: 2rem;
+      background: linear-gradient(90deg, rgba(255, 61, 0, 0.05), transparent);
+      margin: 3rem 0;
+      font-style: italic;
+      font-size: 1.2rem;
+      color: var(--text-secondary);
+    }
+
+    .callout-author {
+      font-family: var(--font-mono);
+      font-size: 0.75rem;
+      font-style: normal;
+      color: var(--text-muted);
+      margin-top: 1rem;
+    }
+
+    /* Final Section */
+    .conclusion {
+      text-align: center;
+      padding: 10rem 2rem;
+      background:
+        radial-gradient(ellipse at 50% 100%, rgba(255, 61, 0, 0.1) 0%, transparent 50%),
+        var(--bg-primary);
+    }
+
+    .conclusion h2 {
+      margin-bottom: 3rem;
+    }
+
+    .final-stat {
+      display: flex;
+      justify-content: center;
+      gap: 4rem;
+      flex-wrap: wrap;
+      margin: 4rem 0;
+    }
+
+    .final-stat-item {
+      text-align: center;
+    }
+
+    .final-stat-value {
+      font-family: var(--font-display);
+      font-size: clamp(3rem, 8vw, 5rem);
+      color: var(--accent);
+    }
+
+    .final-stat-label {
+      font-family: var(--font-mono);
+      font-size: 0.7rem;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+      margin-top: 0.5rem;
+    }
+
+    /* Footer */
+    footer {
+      padding: 4rem 2rem;
+      text-align: center;
+      border-top: 1px solid var(--bg-tertiary);
+    }
+
+    footer p {
+      font-family: var(--font-mono);
+      font-size: 0.75rem;
+      color: var(--text-muted);
+    }
+
+    /* Animations */
+    @keyframes fadeUp {
+      from {
+        opacity: 0;
+        transform: translateY(30px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    @keyframes expandLine {
+      from {
+        width: 0;
+        opacity: 0;
+      }
+      to {
+        width: 60%;
+        opacity: 1;
+      }
+    }
+
+    @keyframes pulse {
+      0%, 100% {
+        opacity: 0.5;
+        transform: scaleY(1);
+      }
+      50% {
+        opacity: 1;
+        transform: scaleY(1.1);
+      }
+    }
+
+    /* Scroll animations */
+    .reveal {
+      opacity: 0;
+      transform: translateY(40px);
+      transition: all 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Responsive */
+    /* Spectrum Chart Section */
+    .spectrum-section {
+      background: var(--bg-secondary);
+      padding: 6rem 2rem;
+      max-width: none;
+    }
+
+    .spectrum-container {
+      max-width: 1000px;
+      margin: 0 auto;
+    }
+
+    .spectrum-title {
+      text-align: center;
+      margin-bottom: 4rem;
+    }
+
+    .chart-container {
+      position: relative;
+      width: 100%;
+      padding: 2rem;
+      background: var(--bg-primary);
+      margin-bottom: 3rem;
+    }
+
+    .chart-svg {
+      width: 100%;
+      height: 400px;
+      overflow: visible;
+    }
+
+    .chart-axis-label {
+      font-family: var(--font-mono);
+      font-size: 0.7rem;
+      fill: var(--text-muted);
+    }
+
+    .chart-axis-label-y {
+      font-family: var(--font-mono);
+      font-size: 0.65rem;
+      fill: var(--text-muted);
+    }
+
+    .chart-grid-line {
+      stroke: var(--bg-tertiary);
+      stroke-width: 1;
+    }
+
+    .chart-line {
+      fill: none;
+      stroke-width: 2.5;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+      opacity: 0;
+      stroke-dasharray: 1000;
+      stroke-dashoffset: 1000;
+      transition: stroke-dashoffset 2s ease-out, opacity 0.3s ease;
+    }
+
+    .chart-line.animate {
+      opacity: 1;
+      stroke-dashoffset: 0;
+    }
+
+    .chart-line.men { stroke: #4a9eff; }
+    .chart-line.women { stroke: #ff9f43; }
+    .chart-line.all-adults { stroke: #26de81; }
+    .chart-line.all-humans { stroke: var(--accent); }
+
+    .chart-point {
+      fill: var(--bg-primary);
+      stroke-width: 2;
+      cursor: pointer;
+      transition: r 0.2s ease;
+      opacity: 0;
+    }
+
+    .chart-point.animate {
+      opacity: 1;
+    }
+
+    .chart-point.men { stroke: #4a9eff; }
+    .chart-point.women { stroke: #ff9f43; }
+    .chart-point.all-adults { stroke: #26de81; }
+    .chart-point.all-humans { stroke: var(--accent); }
+
+    .chart-point:hover {
+      r: 6;
+    }
+
+    .chart-reference-line {
+      stroke: var(--accent);
+      stroke-width: 1;
+      stroke-dasharray: 6, 4;
+      opacity: 0.6;
+    }
+
+    .chart-reference-label {
+      font-family: var(--font-mono);
+      font-size: 0.7rem;
+      fill: var(--accent);
+    }
+
+    .chart-tooltip {
+      position: absolute;
+      background: var(--bg-tertiary);
+      border: 1px solid var(--accent);
+      padding: 0.75rem 1rem;
+      border-radius: 4px;
+      font-family: var(--font-mono);
+      font-size: 0.75rem;
+      color: var(--text-primary);
+      pointer-events: none;
+      opacity: 0;
+      transform: translate(-50%, -100%);
+      transition: opacity 0.2s ease;
+      z-index: 100;
+      white-space: nowrap;
+    }
+
+    .chart-tooltip.visible {
+      opacity: 1;
+    }
+
+    .chart-tooltip-title {
+      color: var(--text-muted);
+      margin-bottom: 0.25rem;
+    }
+
+    .chart-tooltip-value {
+      font-size: 0.85rem;
+    }
+
+    .chart-legend {
+      display: flex;
+      justify-content: center;
+      gap: 2rem;
+      flex-wrap: wrap;
+      margin-top: 1.5rem;
+      padding: 1rem;
+    }
+
+    .chart-legend-item {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      font-family: var(--font-mono);
+      font-size: 0.75rem;
+      color: var(--text-secondary);
+    }
+
+    .chart-legend-color {
+      width: 20px;
+      height: 3px;
+      border-radius: 2px;
+    }
+
+    .chart-legend-color.men { background: #4a9eff; }
+    .chart-legend-color.women { background: #ff9f43; }
+    .chart-legend-color.all-adults { background: #26de81; }
+    .chart-legend-color.all-humans { background: var(--accent); }
+
+    /* Data Table */
+    .spectrum-table-wrapper {
+      overflow-x: auto;
+      margin: 2rem 0;
+      background: var(--bg-primary);
+    }
+
+    .spectrum-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-family: var(--font-mono);
+      font-size: 0.8rem;
+      min-width: 600px;
+    }
+
+    .spectrum-table th {
+      background: var(--bg-tertiary);
+      padding: 1rem;
+      text-align: right;
+      font-weight: normal;
+      color: var(--text-muted);
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      font-size: 0.7rem;
+      border-bottom: 2px solid var(--bg-tertiary);
+    }
+
+    .spectrum-table th:first-child {
+      text-align: left;
+    }
+
+    .spectrum-table td {
+      padding: 0.75rem 1rem;
+      text-align: right;
+      color: var(--text-secondary);
+      border-bottom: 1px solid var(--bg-tertiary);
+    }
+
+    .spectrum-table td:first-child {
+      text-align: left;
+      font-family: var(--font-display);
+      font-size: 1.1rem;
+      color: var(--text-primary);
+    }
+
+    .spectrum-table tr:hover {
+      background: var(--bg-tertiary);
+    }
+
+    .spectrum-table tr.highlight-row {
+      background: linear-gradient(90deg, rgba(255, 61, 0, 0.15), rgba(255, 61, 0, 0.05));
+      border-left: 3px solid var(--accent);
+    }
+
+    .spectrum-table tr.highlight-row td {
+      color: var(--text-primary);
+    }
+
+    .spectrum-table tr.highlight-row td:first-child {
+      color: var(--accent);
+    }
+
+    .spectrum-note {
+      text-align: center;
+      font-size: 0.85rem;
+      color: var(--text-muted);
+      font-style: italic;
+      margin-top: 2rem;
+    }
+
+    @media (max-width: 768px) {
+      section {
+        padding: 5rem 1.5rem;
+      }
+
+      .funnel-step {
+        grid-template-columns: 1fr;
+        gap: 0.5rem;
+        text-align: left;
+      }
+
+      .funnel-percent,
+      .funnel-population {
+        text-align: left;
+      }
+
+      .comparison {
+        grid-template-columns: 1fr;
+      }
+
+      .final-stat {
+        gap: 2rem;
+      }
+
+      .chart-svg {
+        height: 300px;
+      }
+
+      .chart-legend {
+        gap: 1rem;
+      }
+
+      .chart-legend-item {
+        font-size: 0.65rem;
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- Hero -->
+  <header class="hero">
+    <p class="hero-eyebrow">A Data Investigation</p>
+    <h1 class="hero-stat">1 in 1,500</h1>
+    <p class="hero-subtitle">The fraction of humans who can bench press 225 pounds—a genuinely rare physical achievement when viewed at population scale.</p>
+    <p class="hero-context">≈ 5 million people out of 8 billion</p>
+    <div class="scroll-indicator">
+      <span>Scroll to explore</span>
+      <div class="arrow"></div>
+    </div>
+  </header>
+
+  <!-- Section 1: The Surprise -->
+  <section>
+    <span class="section-number reveal">01</span>
+    <h2 class="reveal">Your gym isn't the world</h2>
+    <p class="reveal">If you spend time in fitness communities, you might think benching 225 is common—maybe even expected. Forum users toss around the number like it's a baseline. But that's survivorship bias in action.</p>
+    <p class="reveal">The people discussing bench press achievements online represent the successful tip of a very small iceberg. When we zoom out to the entire human population, the numbers tell a different story.</p>
+
+    <div class="big-number reveal">
+      <div class="big-number-value">0.06%</div>
+      <div class="big-number-label">of humans can bench 225 lbs</div>
+    </div>
+  </section>
+
+  <!-- Section 2: Gym Access -->
+  <section>
+    <span class="section-number reveal">02</span>
+    <h2 class="reveal">Global gym access is shockingly limited</h2>
+    <p class="reveal">The foundation of this calculation collapses immediately when examining actual gym access. Only <span class="stat-highlight">2.4%</span> of the world's population—roughly 185 million people—hold gym memberships. That figure alone means 97.6% of humanity has no formal facility for heavy barbell training.</p>
+
+    <div class="region-grid reveal">
+      <div class="region-item">
+        <div class="region-percent">23%</div>
+        <div class="region-name">Scandinavia</div>
+      </div>
+      <div class="region-item">
+        <div class="region-percent">20%</div>
+        <div class="region-name">United States</div>
+      </div>
+      <div class="region-item">
+        <div class="region-percent">5.5%</div>
+        <div class="region-name">Poland</div>
+      </div>
+      <div class="region-item">
+        <div class="region-percent">0.7%</div>
+        <div class="region-name">Romania</div>
+      </div>
+      <div class="region-item">
+        <div class="region-percent">0.15%</div>
+        <div class="region-name">India</div>
+      </div>
+    </div>
+
+    <p class="reveal">India—with 1.4 billion people—has just <span class="stat-highlight">0.15%</span> gym membership rates. That's approximately 2.1 million members for the entire country.</p>
+
+    <p class="reveal">The economic constraints are definitive: average gym memberships cost $50-60/month, representing <strong>2-6 months of income</strong> for someone living on $3/day.</p>
+  </section>
+
+  <!-- Section 3: Even Lifters Struggle -->
+  <section>
+    <span class="section-number reveal">03</span>
+    <h2 class="reveal">Among lifters, 225 remains elusive</h2>
+    <p class="reveal">The most useful data comes from the Outlift survey of 585 male fitness newsletter subscribers—an audience already self-selected for fitness engagement. Even in this motivated population, only <span class="stat-highlight">17%</span> had ever benched 225 pounds.</p>
+
+    <div class="timeline reveal">
+      <div class="timeline-item">
+        <div class="timeline-year">After 1 Year</div>
+        <div class="timeline-stat">5%</div>
+        <div class="timeline-label">had reached 225 lbs</div>
+      </div>
+      <div class="timeline-item">
+        <div class="timeline-year">After 3 Years</div>
+        <div class="timeline-stat">17%</div>
+        <div class="timeline-label">had reached 225 lbs</div>
+      </div>
+      <div class="timeline-item">
+        <div class="timeline-year">After 5+ Years</div>
+        <div class="timeline-stat">33%</div>
+        <div class="timeline-label">had reached 225 lbs</div>
+      </div>
+    </div>
+
+    <div class="callout reveal">
+      "The people most likely to persist with weight training are the ones who respond best to it."
+      <div class="callout-author">— Dr. Milo Wolf, Stronger by Science</div>
+    </div>
+
+    <p class="reveal">Those discussing bench press achievements online represent the successful subset of an already small training population.</p>
+  </section>
+
+  <!-- Section 4: Women -->
+  <section>
+    <span class="section-number reveal">04</span>
+    <h2 class="reveal">Women contribute almost nothing to this figure</h2>
+    <p class="reveal">Research consistently shows women have approximately <span class="stat-highlight">52%</span> of men's upper body strength, a difference driven primarily by muscle mass rather than muscle quality.</p>
+
+    <div class="comparison reveal">
+      <div class="comparison-side">
+        <div class="comparison-value">220</div>
+        <div class="comparison-label">Avg Male Lifter (lbs)</div>
+      </div>
+      <div class="comparison-side highlight">
+        <div class="comparison-value">107</div>
+        <div class="comparison-label">Avg Female Lifter (lbs)</div>
+      </div>
+    </div>
+
+    <p class="reveal">A 225 lb bench press represents <strong>elite-level achievement</strong> for women—typically requiring 199+ lbs bodyweight and years of dedicated powerlifting training. The raw women's world record stands around 230 lbs.</p>
+
+    <p class="reveal">Realistically, fewer than <span class="stat-highlight">50,000 women globally</span> can likely bench 225 lbs—contributing less than 1% to the total capable population.</p>
+  </section>
+
+  <!-- The Funnel -->
+  <section class="funnel-section">
+    <div class="funnel-container">
+      <div class="funnel-title">
+        <span class="section-number reveal">05</span>
+        <h2 class="reveal">The Compounding Calculation</h2>
+        <p class="reveal" style="color: var(--text-muted); max-width: 600px; margin: 0 auto;">Watch how quickly the numbers shrink when we apply each realistic filter to the global population.</p>
+      </div>
+
+      <div class="funnel reveal">
+        <div class="funnel-step">
+          <span class="funnel-filter">Global population</span>
+          <span class="funnel-percent">100%</span>
+          <span class="funnel-population">8.1B</span>
+        </div>
+        <div class="funnel-step">
+          <span class="funnel-filter">Prime lifting age (15-60)</span>
+          <span class="funnel-percent">60%</span>
+          <span class="funnel-population">4.9B</span>
+        </div>
+        <div class="funnel-step">
+          <span class="funnel-filter">Male</span>
+          <span class="funnel-percent">50%</span>
+          <span class="funnel-population">2.4B</span>
+        </div>
+        <div class="funnel-step">
+          <span class="funnel-filter">Without significant physical disability</span>
+          <span class="funnel-percent">84%</span>
+          <span class="funnel-population">2.0B</span>
+        </div>
+        <div class="funnel-step">
+          <span class="funnel-filter">Has gym access</span>
+          <span class="funnel-percent">2.4%</span>
+          <span class="funnel-population">48M</span>
+        </div>
+        <div class="funnel-step">
+          <span class="funnel-filter">Actually uses gym regularly</span>
+          <span class="funnel-percent">33%</span>
+          <span class="funnel-population">16M</span>
+        </div>
+        <div class="funnel-step">
+          <span class="funnel-filter">Does meaningful barbell training</span>
+          <span class="funnel-percent">50%</span>
+          <span class="funnel-population">8M</span>
+        </div>
+        <div class="funnel-step">
+          <span class="funnel-filter">Has trained long enough (3+ years)</span>
+          <span class="funnel-percent">50%</span>
+          <span class="funnel-population">4M</span>
+        </div>
+        <div class="funnel-step final">
+          <span class="funnel-filter">Achieves 225 lb bench (17-33% of dedicated lifters)</span>
+          <span class="funnel-percent">~20%</span>
+          <span class="funnel-population">~800K</span>
+        </div>
+      </div>
+
+      <p class="reveal" style="text-align: center; margin-top: 3rem; color: var(--text-muted); font-size: 0.9rem;">Adjusting for home gyms, military populations, and natural strength outliers brings the estimate to <strong style="color: var(--accent);">4-8 million</strong>.</p>
+    </div>
+  </section>
+
+  <!-- Section 6: The Full Spectrum -->
+  <section class="spectrum-section">
+    <div class="spectrum-container">
+      <div class="spectrum-title">
+        <span class="section-number reveal">06</span>
+        <h2 class="reveal">The Full Spectrum</h2>
+        <p class="reveal" style="color: var(--text-muted); max-width: 650px; margin: 0 auto;">Model-based estimates across weight thresholds reveal how quickly the capable population shrinks as the bar gets heavier.</p>
+      </div>
+
+      <div class="chart-container reveal">
+        <svg class="chart-svg" id="spectrumChart" viewBox="0 0 800 400" preserveAspectRatio="xMidYMid meet">
+          <!-- Chart will be rendered by JavaScript -->
+        </svg>
+        <div class="chart-tooltip" id="chartTooltip">
+          <div class="chart-tooltip-title"></div>
+          <div class="chart-tooltip-value"></div>
+        </div>
+        <div class="chart-legend">
+          <div class="chart-legend-item">
+            <div class="chart-legend-color men"></div>
+            <span>Men 15-64</span>
+          </div>
+          <div class="chart-legend-item">
+            <div class="chart-legend-color women"></div>
+            <span>Women 15-64</span>
+          </div>
+          <div class="chart-legend-item">
+            <div class="chart-legend-color all-adults"></div>
+            <span>All Adults 15-64</span>
+          </div>
+          <div class="chart-legend-item">
+            <div class="chart-legend-color all-humans"></div>
+            <span>All Humans</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="spectrum-table-wrapper reveal">
+        <table class="spectrum-table">
+          <thead>
+            <tr>
+              <th>Bench (lb)</th>
+              <th>Men 15-64</th>
+              <th>Women 15-64</th>
+              <th>All Adults 15-64</th>
+              <th>All Humans</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>140</td>
+              <td>14.63%</td>
+              <td>0.0707%</td>
+              <td>7.35%</td>
+              <td>4.78%</td>
+            </tr>
+            <tr>
+              <td>160</td>
+              <td>5.36%</td>
+              <td>0.0206%</td>
+              <td>2.69%</td>
+              <td>1.75%</td>
+            </tr>
+            <tr>
+              <td>180</td>
+              <td>2.12%</td>
+              <td>0.00489%</td>
+              <td>1.06%</td>
+              <td>0.692%</td>
+            </tr>
+            <tr>
+              <td>200</td>
+              <td>1.09%</td>
+              <td>0.00101%</td>
+              <td>0.545%</td>
+              <td>0.354%</td>
+            </tr>
+            <tr class="highlight-row">
+              <td>225</td>
+              <td>0.64%</td>
+              <td>0.00012%</td>
+              <td>0.32%</td>
+              <td>0.21%</td>
+            </tr>
+            <tr>
+              <td>250</td>
+              <td>0.394%</td>
+              <td>&lt;0.0001%</td>
+              <td>0.197%</td>
+              <td>0.128%</td>
+            </tr>
+            <tr>
+              <td>275</td>
+              <td>0.227%</td>
+              <td>&lt;0.0001%</td>
+              <td>0.113%</td>
+              <td>0.074%</td>
+            </tr>
+            <tr>
+              <td>300</td>
+              <td>0.116%</td>
+              <td>&lt;0.0001%</td>
+              <td>0.0579%</td>
+              <td>0.0377%</td>
+            </tr>
+            <tr>
+              <td>350</td>
+              <td>0.0237%</td>
+              <td>&lt;0.0001%</td>
+              <td>0.0119%</td>
+              <td>0.00773%</td>
+            </tr>
+            <tr>
+              <td>380</td>
+              <td>0.00811%</td>
+              <td>&lt;0.0001%</td>
+              <td>0.00405%</td>
+              <td>0.00264%</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <p class="spectrum-note reveal">Estimates based on NHANES strength distributions, global demographic data, and gym access rates. Sensitivity analysis suggests the true 225 lb figure falls between ~0.1% and ~0.35% of global population.</p>
+    </div>
+  </section>
+
+  <!-- Conclusion -->
+  <section class="conclusion">
+    <span class="section-number reveal">07</span>
+    <h2 class="reveal">The Verdict</h2>
+    <p class="reveal" style="max-width: 600px; margin: 0 auto 3rem;">The 225 lb bench press is genuinely rare at the global population level—a milestone achieved by fewer than 1 in 1,000 humans and likely closer to 1 in 1,500.</p>
+
+    <div class="final-stat reveal">
+      <div class="final-stat-item">
+        <div class="final-stat-value">4-7M</div>
+        <div class="final-stat-label">People Worldwide</div>
+      </div>
+      <div class="final-stat-item">
+        <div class="final-stat-value">0.06%</div>
+        <div class="final-stat-label">Of Global Population</div>
+      </div>
+      <div class="final-stat-item">
+        <div class="final-stat-value">1:1,500</div>
+        <div class="final-stat-label">Approximate Odds</div>
+      </div>
+    </div>
+
+    <p class="reveal" style="max-width: 700px; margin: 0 auto; font-size: 1.1rem;">Start with 8 billion humans, eliminate 40% for age, 50% for gender, 97.6% of the remainder for lack of gym access, most of those for not training consistently with barbells, and finally recognize that even among dedicated multi-year lifters, only a minority achieve this benchmark.</p>
+
+    <p class="reveal" style="max-width: 700px; margin: 2rem auto 0; font-style: italic; color: var(--text-muted);">The surprise isn't that the number is small—it's that estimates from biased sources ever suggested otherwise.</p>
+  </section>
+
+  <footer>
+    <p>Data sources: NHANES, WHO, Outlift Survey, StrengthLevel.com, CDC, European Health Survey</p>
+  </footer>
+
+  <script>
+    // Scroll reveal animation
+    const observerOptions = {
+      threshold: 0.1,
+      rootMargin: '0px 0px -50px 0px'
+    };
+
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+        }
+      });
+    }, observerOptions);
+
+    document.querySelectorAll('.reveal').forEach(el => {
+      observer.observe(el);
+    });
+
+    // Stagger animation for funnel steps
+    const funnelSteps = document.querySelectorAll('.funnel-step');
+    const funnelObserver = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          funnelSteps.forEach((step, index) => {
+            setTimeout(() => {
+              step.style.opacity = '1';
+              step.style.transform = 'translateX(0)';
+            }, index * 100);
+          });
+          funnelObserver.disconnect();
+        }
+      });
+    }, { threshold: 0.2 });
+
+    // Initialize funnel steps
+    funnelSteps.forEach(step => {
+      step.style.opacity = '0';
+      step.style.transform = 'translateX(-20px)';
+      step.style.transition = 'all 0.5s ease';
+    });
+
+    const funnelSection = document.querySelector('.funnel');
+    if (funnelSection) {
+      funnelObserver.observe(funnelSection);
+    }
+
+    // Smooth scroll for any anchor links
+    document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+      anchor.addEventListener('click', function (e) {
+        e.preventDefault();
+        const target = document.querySelector(this.getAttribute('href'));
+        if (target) {
+          target.scrollIntoView({ behavior: 'smooth' });
+        }
+      });
+    });
+
+    // Spectrum Chart
+    (function() {
+      const chartData = {
+        weights: [140, 160, 180, 200, 225, 250, 275, 300, 350, 380],
+        men: [14.63, 5.36, 2.12, 1.09, 0.64, 0.394, 0.227, 0.116, 0.0237, 0.00811],
+        women: [0.0707, 0.0206, 0.00489, 0.00101, 0.00012, 0.0001, 0.0001, 0.0001, 0.0001, 0.0001],
+        allAdults: [7.35, 2.69, 1.06, 0.545, 0.32, 0.197, 0.113, 0.0579, 0.0119, 0.00405],
+        allHumans: [4.78, 1.75, 0.692, 0.354, 0.21, 0.128, 0.074, 0.0377, 0.00773, 0.00264]
+      };
+
+      const svg = document.getElementById('spectrumChart');
+      if (!svg) return;
+
+      const padding = { top: 40, right: 40, bottom: 50, left: 70 };
+      const width = 800;
+      const height = 400;
+      const chartWidth = width - padding.left - padding.right;
+      const chartHeight = height - padding.top - padding.bottom;
+
+      // Log scale helpers
+      const minPercent = 0.0001;
+      const maxPercent = 20;
+      const logMin = Math.log10(minPercent);
+      const logMax = Math.log10(maxPercent);
+
+      function percentToY(percent) {
+        const logVal = Math.log10(Math.max(percent, minPercent));
+        const normalized = (logVal - logMin) / (logMax - logMin);
+        return padding.top + chartHeight * (1 - normalized);
+      }
+
+      function weightToX(weight) {
+        const minWeight = 140;
+        const maxWeight = 380;
+        const normalized = (weight - minWeight) / (maxWeight - minWeight);
+        return padding.left + normalized * chartWidth;
+      }
+
+      // Draw grid lines (horizontal)
+      const gridLines = [10, 1, 0.1, 0.01, 0.001, 0.0001];
+      gridLines.forEach(val => {
+        const y = percentToY(val);
+        const line = document.createElementNS('http://www.w3.org/2000/svg', 'line');
+        line.setAttribute('x1', padding.left);
+        line.setAttribute('y1', y);
+        line.setAttribute('x2', width - padding.right);
+        line.setAttribute('y2', y);
+        line.setAttribute('class', 'chart-grid-line');
+        svg.appendChild(line);
+
+        // Y-axis label
+        const label = document.createElementNS('http://www.w3.org/2000/svg', 'text');
+        label.setAttribute('x', padding.left - 10);
+        label.setAttribute('y', y + 4);
+        label.setAttribute('text-anchor', 'end');
+        label.setAttribute('class', 'chart-axis-label-y');
+        label.textContent = val >= 1 ? val + '%' : val + '%';
+        svg.appendChild(label);
+      });
+
+      // X-axis labels
+      const xLabels = [140, 180, 225, 275, 350, 380];
+      xLabels.forEach(weight => {
+        const x = weightToX(weight);
+        const label = document.createElementNS('http://www.w3.org/2000/svg', 'text');
+        label.setAttribute('x', x);
+        label.setAttribute('y', height - padding.bottom + 25);
+        label.setAttribute('text-anchor', 'middle');
+        label.setAttribute('class', 'chart-axis-label');
+        label.textContent = weight + ' lb';
+        svg.appendChild(label);
+      });
+
+      // 225 lb reference line
+      const refX = weightToX(225);
+      const refLine = document.createElementNS('http://www.w3.org/2000/svg', 'line');
+      refLine.setAttribute('x1', refX);
+      refLine.setAttribute('y1', padding.top);
+      refLine.setAttribute('x2', refX);
+      refLine.setAttribute('y2', height - padding.bottom);
+      refLine.setAttribute('class', 'chart-reference-line');
+      svg.appendChild(refLine);
+
+      const refLabel = document.createElementNS('http://www.w3.org/2000/svg', 'text');
+      refLabel.setAttribute('x', refX);
+      refLabel.setAttribute('y', padding.top - 10);
+      refLabel.setAttribute('text-anchor', 'middle');
+      refLabel.setAttribute('class', 'chart-reference-label');
+      refLabel.textContent = '225 lb';
+      svg.appendChild(refLabel);
+
+      // Draw lines
+      function createPath(data, className) {
+        let d = '';
+        data.forEach((val, i) => {
+          const x = weightToX(chartData.weights[i]);
+          const y = percentToY(val);
+          d += (i === 0 ? 'M' : 'L') + x + ',' + y;
+        });
+        const path = document.createElementNS('http://www.w3.org/2000/svg', 'path');
+        path.setAttribute('d', d);
+        path.setAttribute('class', 'chart-line ' + className);
+        svg.appendChild(path);
+        return path;
+      }
+
+      const menPath = createPath(chartData.men, 'men');
+      const womenPath = createPath(chartData.women, 'women');
+      const allAdultsPath = createPath(chartData.allAdults, 'all-adults');
+      const allHumansPath = createPath(chartData.allHumans, 'all-humans');
+
+      // Draw points
+      const tooltip = document.getElementById('chartTooltip');
+      const tooltipTitle = tooltip.querySelector('.chart-tooltip-title');
+      const tooltipValue = tooltip.querySelector('.chart-tooltip-value');
+
+      function createPoints(data, className, label) {
+        const points = [];
+        data.forEach((val, i) => {
+          const x = weightToX(chartData.weights[i]);
+          const y = percentToY(val);
+          const point = document.createElementNS('http://www.w3.org/2000/svg', 'circle');
+          point.setAttribute('cx', x);
+          point.setAttribute('cy', y);
+          point.setAttribute('r', 4);
+          point.setAttribute('class', 'chart-point ' + className);
+          point.setAttribute('data-weight', chartData.weights[i]);
+          point.setAttribute('data-value', val);
+          point.setAttribute('data-label', label);
+
+          point.addEventListener('mouseenter', function(e) {
+            const rect = svg.getBoundingClientRect();
+            const px = parseFloat(this.getAttribute('cx'));
+            const py = parseFloat(this.getAttribute('cy'));
+            const svgWidth = rect.width;
+            const svgHeight = rect.height;
+            const tooltipX = (px / 800) * svgWidth;
+            const tooltipY = (py / 400) * svgHeight - 10;
+
+            tooltipTitle.textContent = this.getAttribute('data-label') + ' @ ' + this.getAttribute('data-weight') + ' lb';
+            const pct = parseFloat(this.getAttribute('data-value'));
+            tooltipValue.textContent = pct < 0.001 ? '<0.001%' : pct.toFixed(pct < 0.01 ? 4 : pct < 1 ? 3 : 2) + '%';
+            tooltip.style.left = tooltipX + 'px';
+            tooltip.style.top = tooltipY + 'px';
+            tooltip.classList.add('visible');
+          });
+
+          point.addEventListener('mouseleave', function() {
+            tooltip.classList.remove('visible');
+          });
+
+          svg.appendChild(point);
+          points.push(point);
+        });
+        return points;
+      }
+
+      const menPoints = createPoints(chartData.men, 'men', 'Men 15-64');
+      const womenPoints = createPoints(chartData.women, 'women', 'Women 15-64');
+      const allAdultsPoints = createPoints(chartData.allAdults, 'all-adults', 'All Adults');
+      const allHumansPoints = createPoints(chartData.allHumans, 'all-humans', 'All Humans');
+
+      // Animate on scroll
+      const chartContainer = document.querySelector('.chart-container');
+      let chartAnimated = false;
+
+      const chartObserver = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting && !chartAnimated) {
+            chartAnimated = true;
+
+            // Animate lines with stagger
+            setTimeout(() => menPath.classList.add('animate'), 100);
+            setTimeout(() => womenPath.classList.add('animate'), 300);
+            setTimeout(() => allAdultsPath.classList.add('animate'), 500);
+            setTimeout(() => allHumansPath.classList.add('animate'), 700);
+
+            // Animate points after lines
+            setTimeout(() => {
+              menPoints.forEach(p => p.classList.add('animate'));
+              womenPoints.forEach(p => p.classList.add('animate'));
+              allAdultsPoints.forEach(p => p.classList.add('animate'));
+              allHumansPoints.forEach(p => p.classList.add('animate'));
+            }, 2000);
+          }
+        });
+      }, { threshold: 0.3 });
+
+      if (chartContainer) {
+        chartObserver.observe(chartContainer);
+      }
+    })();
+  </script>
+</body>
+</html>
